@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Digital Time Clock</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<main class="narrow">
+  <h1>Digital Time Clock</h1>
+  <p id="notice" role="alert" hidden></p>
+
+  <section id="login" class="card">
+    <h2>Sign in</h2>
+    <button id="face-login" type="button" class="button">Sign in with your face</button>
+    <div class="divider">or</div>
+    <form id="login-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button secondary">Sign in with password</button>
+    </form>
+    <p class="small">Don't have an account? <button type="button" class="link" data-show="signup">Sign up</button></p>
+  </section>
+
+  <section id="signup" class="card" hidden>
+    <h2>Create account</h2>
+    <form id="signup-form">
+      <label>Full name <input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Password (at least 8 characters) <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="200" required></label>
+      <label class="checkbox"><input name="consent" type="checkbox">
+        <span>I want to sign in with my face and consent to storing my face data for this purpose. No photo is saved, and I can remove the data at any time.</span></label>
+      <button class="button">Create account</button>
+    </form>
+    <p class="small">Already have an account? <button type="button" class="link" data-show="login">Sign in</button></p>
+  </section>
+</main>
+<script type="module" src="/js/login.js"></script>
+</body>
+</html>

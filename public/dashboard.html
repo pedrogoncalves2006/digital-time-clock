@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My time clock · Digital Time Clock</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>Digital Time Clock</strong>
+  <a id="admin-link" class="link" href="/admin" hidden>Administration</a>
+  <button id="logout" type="button" class="button secondary">Sign out</button>
+</header>
+<main>
+  <div>
+    <h1 id="name">Loading…</h1>
+    <p id="schedule" class="muted"></p>
+  </div>
+  <p id="notice" role="alert" hidden></p>
+
+  <section class="card clock-panel">
+    <div>
+      <p id="clock" class="clock">--:--:--</p>
+      <p id="status" class="muted"></p>
+    </div>
+    <button id="clock-button" type="button" class="button" disabled>Clock in</button>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>My records</h2>
+      <label>Month <input id="month" type="month" required></label>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Clock in</th><th>Clock out</th><th>Worked</th><th>Status</th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+    </div>
+    <p id="summary" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>Face sign-in</h2>
+    <p id="face-status"></p>
+    <label id="face-consent" class="checkbox" hidden><input id="consent" type="checkbox">
+      <span>I consent to storing my face data to sign in. No photo is saved.</span></label>
+    <div class="actions">
+      <button id="register-face" type="button" class="button secondary" hidden>Register face</button>
+      <button id="remove-face" type="button" class="button secondary" hidden>Remove face</button>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

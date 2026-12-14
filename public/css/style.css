@@ -1,0 +1,71 @@
+:root {
+  --background: #eef1f0; --surface: #fff; --text: #17211e; --muted: #586661; --border: #d3dad7;
+  --brand: #0b6b50; --brand-strong: #08513d; --on-brand: #fff;
+  --ok: #0b6b50; --ok-background: #dcefe7; --late: #9a3412; --late-background: #fde8d9; --neutral-background: #e6eae8;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111816; --surface: #1a2320; --text: #e8eeeb; --muted: #a0afa9; --border: #33403b;
+    --brand: #4cc39b; --brand-strong: #74d5b4; --on-brand: #08261c;
+    --ok: #74d5b4; --ok-background: #17392e; --late: #fdba8c; --late-background: #45230f; --neutral-background: #2a3531;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--background); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 1.5rem; line-height: 1.25; }
+h2 { font-size: 1.1rem; }
+.muted { color: var(--muted); }
+.small { font-size: .875rem; }
+
+.topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 14px 24px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar strong { margin-right: auto; }
+main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 20px; }
+main > *, .card > * { min-width: 0; }
+main.narrow { max-width: 460px; padding-top: 7vh; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 24px; display: grid; gap: 16px; }
+.card-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.clock { font-size: clamp(3rem, 12vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.clock-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.clock-panel .button { font-size: 1.15rem; padding: 18px 32px; }
+
+.button { font: inherit; font-weight: 600; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--brand); background: var(--brand); color: var(--on-brand); cursor: pointer; }
+.button:hover { background: var(--brand-strong); border-color: var(--brand-strong); }
+.button.secondary { background: transparent; color: var(--text); border-color: var(--border); }
+.button.secondary:hover { border-color: var(--muted); }
+.button:disabled { opacity: .55; cursor: default; }
+.link { font: inherit; background: none; border: 0; padding: 0; color: var(--brand); text-decoration: underline; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 5px; font-weight: 600; font-size: .925rem; }
+label.checkbox { display: flex; align-items: flex-start; gap: 10px; font-weight: 400; }
+label.checkbox input { margin-top: 5px; flex: none; }
+input:not([type=checkbox]) { font: inherit; color: inherit; width: 100%; padding: 9px 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; }
+.card-header label input { width: auto; }
+.divider { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: .875rem; }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--border); }
+
+.notice { padding: 10px 14px; border-radius: 8px; background: var(--neutral-background); }
+.notice.error { background: var(--late-background); color: var(--late); }
+.notice.ok { background: var(--ok-background); color: var(--ok); }
+
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td input:not([type=checkbox]) { width: auto; padding: 6px 8px; }
+td input[type=number]:not([type=checkbox]) { width: 76px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; font-size: .85rem; font-weight: 600; background: var(--neutral-background); }
+.badge.ok { background: var(--ok-background); color: var(--ok); }
+.badge.late { background: var(--late-background); color: var(--late); }
+
+dialog { width: min(480px, calc(100vw - 32px)); border: 1px solid var(--border); border-radius: 12px; padding: 20px; background: var(--surface); color: var(--text); }
+dialog::backdrop { background: rgb(0 0 0 / .6); }
+dialog > div { display: grid; gap: 14px; }
+dialog video { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; background: #000; transform: scaleX(-1); }

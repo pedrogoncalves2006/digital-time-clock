@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · Digital Time Clock</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>Digital Time Clock</strong>
+  <a class="link" href="/dashboard">My time clock</a>
+  <button id="logout" type="button" class="button secondary">Sign out</button>
+</header>
+<main>
+  <h1>Administration</h1>
+  <p id="notice" role="alert" hidden></p>
+
+  <section class="card">
+    <div class="card-header">
+      <h2>Daily records</h2>
+      <label>Date <input id="date" type="date" required></label>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Scheduled</th><th>Clock in</th><th>Clock out</th><th>Status</th></tr></thead>
+        <tbody id="records"></tbody>
+      </table>
+    </div>
+    <p id="summary" class="muted"></p>
+  </section>
+
+  <section class="card">
+    <h2>Employees</h2>
+    <p class="muted">Schedule changes apply to future clock-ins.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Name</th><th>Start</th><th>End</th><th>Tolerance (min)</th><th>Face</th><th>Active</th><th></th></tr></thead>
+        <tbody id="users"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script type="module" src="/js/admin.js"></script>
+</body>
+</html>
